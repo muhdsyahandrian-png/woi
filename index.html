@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>faisal · homepage</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f9f6f2 0%, #efeae3 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            line-height: 1.5;
+            color: #1f1e1c;
+        }
+
+        .card {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 3.5rem 3rem;
+            box-shadow: 
+                0 20px 40px -10px rgba(0, 0, 0, 0.08),
+                0 8px 20px rgba(0, 0, 0, 0.02),
+                inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        /* header — nama besar */
+        .name {
+            font-size: 5.5rem;
+            font-weight: 550;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+            color: #1a1816;
+            text-transform: uppercase;
+            word-break: break-word;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #24221f;
+            color: #f0e9e0;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+            margin-bottom: 2rem;
+            letter-spacing: 0.02rem;
+            border: 1px solid #3a3733;
+        }
+
+        /* dividers */
+        .divider {
+            width: 70px;
+            height: 3px;
+            background: #b9afa2;
+            margin: 2.2rem 0 2rem 0;
+            border-radius: 10px;
+            opacity: 0.5;
+        }
+
+        /* section headings */
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2rem;
+            color: #4d4740;
+            margin-bottom: 1.25rem;
+        }
+
+        /* list untuk social / menu */
+        .link-list {
+            list-style: none;
+            margin-bottom: 2.5rem;
+        }
+
+        .link-list li {
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
+            font-weight: 430;
+            border-bottom: 1px solid rgba(90, 80, 70, 0.1);
+            padding-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .link-list a {
+            text-decoration: none;
+            color: #302d29;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .link-list a:hover {
+            color: #000000;
+            transform: translateX(6px);
+            font-weight: 470;
+        }
+
+        /* symbol simple ganti gambar */
+        .arrow-symbol {
+            color: #8f877e;
+            font-size: 1.2rem;
+            margin-left: auto;
+        }
+
+        /* tentang faisal */
+        .bio {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            color: #2d2925;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1.5rem 1.8rem;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: inset 0 2px 3px rgba(255,255,255,0.5);
+        }
+
+        .bio p {
+            margin-bottom: 1rem;
+        }
+
+        .bio p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* minat / interest — chips */
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 2rem 0 2.2rem 0;
+        }
+
+        .interest-chip {
+            background: #e2dbd2;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 470;
+            color: #2b2621;
+            border: 1px solid #cdc3b8;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: background 0.15s;
+        }
+
+        .interest-chip:hover {
+            background: #d2c8bc;
+        }
+
+        /* status / now */
+        .now-box {
+            background: #1e1b18;
+            color: #f0e7dd;
+            padding: 1.5rem 2rem;
+            border-radius: 30px;
+            margin-top: 2rem;
+            border: 1px solid #403b35;
+        }
+
+        .now-box p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 0.3rem;
+            opacity: 0.9;
+        }
+
+        .now-box .status-emoji {
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .small-meta {
+            font-size: 0.9rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* footer */
+        .footer-note {
+            margin-top: 3rem;
+            font-size: 0.95rem;
+            color: #5f574f;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(90, 80, 70, 0.15);
+            padding-top: 1.8rem;
+        }
+
+        .footer-note span {
+            opacity: 0.6;
+        }
+
+        /* mobile */
+        @media (max-width: 500px) {
+            .card { padding: 2rem 1.5rem; }
+            .name { font-size: 3.8rem; }
+            .link-list li { font-size: 1.2rem; }
+            .bio { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    
+    <!-- Nama besar FAISAL -->
+    <div class="name">FAISAL</div>
+    <div class="badge">✧ minimal page · no pics ✧</div>
+
+    <!-- bio ringkas tentang Faisal (kau boleh edit) -->
+    <div class="bio">
+        <p>👋 Hai, aku Faisal. Website ni kosong dari gambar & video — sebab kau suruh. Tapi bukan bermakna kosong dari vibes.</p>
+        <p>✦ aku suka ruang yang bersih, typography, dan benda yang straight to the point.</p>
+    </div>
+
+    <!-- divider -->
+    <div class="divider"></div>
+
+    <!-- Section: Senarai / menu ala-ala linktree tapi tanpa link pun takpe -->
+    <div class="section-title">∕∕ tempat jumpa faisal</div>
+    <ul class="link-list">
+        <li>
+            <a href="#">
+                <span>📱</span> faisal.telegram
+                <span class="arrow-symbol">↗</span>
+            </a>
+        </li>
+        <li>
+            <a href="#">
+                <span>📧</span> hello@faisal.com
+                <span class="arrow-symbol">↗</span>
+            </a>
+        </li>
+        <li>
+            <a href="#">
+                <span>🕸️</span> faisal.raw
+                <span class="arrow-symbol">↗</span>
+            </a>
+        </li>
+        <li>
+            <a href="#">
+                <span>📦</span> projek / sesuatu
+                <span class="arrow-symbol">↗</span>
+            </a>
+        </li>
+    </ul>
+
+    <!-- Minat / interests — simple chips -->
+    <div class="section-title">∕∕ tengah minat</div>
+    <div class="interests">
+        <span class="interest-chip">kopi panas</span>
+        <span class="interest-chip">html/css</span>
+        <span class="interest-chip">rekaan visual</span>
+        <span class="interest-chip">zen mode</span>
+        <span class="interest-chip">jalan malam</span>
+        <span class="interest-chip">baca</span>
+    </div>
+
+    <!-- Status terkini -->
+    <div class="now-box">
+        <div class="small-meta">⋆ now ⋆</div>
+        <p><span class="status-emoji">🌀</span> sedang rehat — layan website sendiri yang kosong</p>
+        <p style="font-size:1rem; opacity:0.7;">updated: hari ini, jam 3.15pm</p>
+    </div>
+
+    <!-- footer simple -->
+    <div class="footer-note">
+        <span>faisal · 2026</span>
+        <span>no images harmed</span>
+    </div>
+
+</div>
+
+<!-- takde javascript, takde gambar, takde video — pure html/css -->
+<!-- kau nak edit apa-apa? tukar nama? tambah link? bagitahu je -->
+
+</body>
+</html>
